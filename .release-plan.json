@@ -2,8 +2,8 @@
   "solution": {
     "kolay": {
       "impact": "patch",
-      "oldVersion": "6.0.0",
-      "newVersion": "6.0.1",
+      "oldVersion": "6.0.1",
+      "newVersion": "6.0.2",
       "tagName": "latest",
       "constraints": [
         {
@@ -14,5 +14,5 @@
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-11-02)\n\n* kolay 6.0.1 (patch)\n\n#### :bug: Bug Fix\n* `kolay`\n  * [#396](https://github.com/universal-ember/kolay/pull/396) Use ember-primitives 0.63.1, so Ember 6 apps can build kolay ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### Committers: 1\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n"
+  "description": "## Release (2026-12-17)\n\n* kolay 6.0.2 (patch)\n\n#### :bug: Bug Fix\n* `kolay`\n  * [#402](https://github.com/universal-ember/kolay/pull/402) Use caret ranges for all dependencies ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n  * [#400](https://github.com/universal-ember/kolay/pull/400) Show the real error when a page fails to load ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### Committers: 1\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n"
 }
