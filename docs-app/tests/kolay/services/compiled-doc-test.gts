@@ -149,4 +149,43 @@ module('compiledDoc', function (hooks) {
     assert.dom('h1').containsText('Now ready');
     assert.dom('[data-pending]').doesNotExist();
   });
+
+  test('a failed load shows its message and is no longer pending', async function (assert) {
+    const doc = compiledDoc(() => Promise.reject(new Error('chunk went missing')));
+
+    await render(
+      <template>
+        {{#if doc.hasError}}
+          <div data-error>{{doc.error}}</div>
+        {{/if}}
+        {{#if doc.isPending}}
+          <div data-pending>loading</div>
+        {{/if}}
+      </template>
+    );
+
+    assert.dom('[data-error]').hasText('chunk went missing');
+    assert.dom('[data-pending]').doesNotExist();
+    assert.true(doc.rawError instanceof Error);
+  });
+
+  test('a load rejected with a non-Error value still has a message', async function (assert) {
+    // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- the case under test
+    const doc = compiledDoc(() => Promise.reject({ status: 404 }));
+
+    await render(
+      <template>
+        {{#if doc.hasError}}
+          <div data-error>{{doc.error}}</div>
+        {{/if}}
+        {{#if doc.isPending}}
+          <div data-pending>loading</div>
+        {{/if}}
+      </template>
+    );
+
+    assert.dom('[data-error]').hasText('Promise rejected while waiting to resolve');
+    assert.dom('[data-pending]').doesNotExist();
+    assert.deepEqual(doc.rawError, { status: 404 });
+  });
 });

@@ -79,7 +79,7 @@ class Selected {
    * Is the current page still loading / compiling?
    */
   get isPending() {
-    return !this.isReady;
+    return !this.isReady && !this.hasError;
   }
 
   /**
@@ -110,7 +110,7 @@ class Selected {
 
     if (!error) return '';
 
-    this.#printError(`An error occurred`, error);
+    this.#printError(`An error occurred: ${error}`, this.doc.rawError);
 
     return error;
   }
