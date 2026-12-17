@@ -1,5 +1,17 @@
 # Changelog
 
+## Release (2026-12-17)
+
+* kolay 6.0.2 (patch)
+
+#### :bug: Bug Fix
+* `kolay`
+  * [#402](https://github.com/universal-ember/kolay/pull/402) Use caret ranges for all dependencies ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+  * [#400](https://github.com/universal-ember/kolay/pull/400) Show the real error when a page fails to load ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
+#### Committers: 1
+- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
 ## Release (2026-11-02)
 
 * kolay 6.0.1 (patch)
