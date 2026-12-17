@@ -163,8 +163,11 @@ export class CompiledDoc {
     return Boolean(this.latest?.resolved);
   }
 
+  /**
+   * A failed load never becomes ready, so it is not pending either.
+   */
   get isPending(): boolean {
-    return !this.isReady;
+    return !this.isReady && !this.hasError;
   }
 
   /**
@@ -172,18 +175,24 @@ export class CompiledDoc {
    * See `error` for a human-readable message.
    */
   get rawError(): unknown {
-    return this.latest?.error;
+    return this.latest?.error?.original;
   }
 
   /**
-   * A human-readable message extracted from `rawError`
-   * (may be `''` when the raw error has no extractable message).
+   * A human-readable message extracted from `rawError`.
+   *
+   * When the raw error has no message (for example, a rejection with a non-Error value),
+   * this is the phase that failed instead.
    */
   get error(): string {
-    return extractErrorMessage(this.rawError);
+    const error = this.latest?.error;
+
+    if (!error) return '';
+
+    return extractErrorMessage(error.original) || error.reason;
   }
 
   get hasError(): boolean {
-    return Boolean(this.rawError);
+    return Boolean(this.latest?.error);
   }
 }
