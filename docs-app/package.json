@@ -106,7 +106,7 @@
     "ember-route-template": "^1.0.3",
     "kolay": "workspace:^",
     "nvp.ui": "^0.10.0",
-    "reactiveweb": "1.9.3",
+    "reactiveweb": "^1.9.3",
     "shiki": "^3.20.0"
   }
 }

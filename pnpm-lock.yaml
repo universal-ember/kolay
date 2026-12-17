@@ -100,7 +100,7 @@ importers:
         specifier: ^4.1.2
         version: 4.1.2(@babel/core@7.29.6)
       typedoc:
-        specifier: 0.28.20
+        specifier: ^0.28.20
         version: 0.28.20(typescript@5.9.3)
       typedoc-plugin-rename-defaults:
         specifier: ^0.7.3
@@ -423,25 +423,25 @@ importers:
   test-apps/custom-root-url:
     dependencies:
       '@embroider/macros':
-        specifier: 1.20.6
+        specifier: ^1.20.6
         version: 1.20.6(b1e84a937951e9699b1daf2cc89053a3)
       '@embroider/router':
-        specifier: 3.0.6
+        specifier: ^3.0.6
         version: 3.0.6(b8f85e51d9e1994307c2c748463dfd20)
       '@glimmer/component':
         specifier: ^2.0.0
         version: 2.1.1
       decorator-transforms:
-        specifier: 2.4.0
+        specifier: ^2.4.0
         version: 2.4.0(@babel/core@7.29.6)
       ember-primitives:
         specifier: ^0.61.1
         version: 0.61.1(16bc0951ea3b2694df6bd64c6d661d40)
       ember-source:
-        specifier: 7.2.0
+        specifier: ^7.2.0
         version: 7.2.0(@glimmer/component@2.1.1)
       ember-strict-application-resolver:
-        specifier: 0.1.1
+        specifier: ^0.1.1
         version: 0.1.1(@babel/core@7.29.6)
     devDependencies:
       '@babel/core':
@@ -538,22 +538,22 @@ importers:
   test-apps/markdown-and-gjs-md-app:
     dependencies:
       '@embroider/macros':
-        specifier: 1.20.6
+        specifier: ^1.20.6
         version: 1.20.6(b1e84a937951e9699b1daf2cc89053a3)
       '@embroider/router':
-        specifier: 3.0.6
+        specifier: ^3.0.6
         version: 3.0.6(b8f85e51d9e1994307c2c748463dfd20)
       '@glimmer/component':
         specifier: ^2.0.0
         version: 2.1.1
       decorator-transforms:
-        specifier: 2.4.0
+        specifier: ^2.4.0
         version: 2.4.0(@babel/core@7.29.6)
       ember-source:
-        specifier: 7.2.0
+        specifier: ^7.2.0
         version: 7.2.0(@glimmer/component@2.1.1)
       ember-strict-application-resolver:
-        specifier: 0.1.1
+        specifier: ^0.1.1
         version: 0.1.1(@babel/core@7.29.6)
     devDependencies:
       '@babel/core':
@@ -653,25 +653,25 @@ importers:
   test-apps/markdown-only:
     dependencies:
       '@embroider/macros':
-        specifier: 1.20.6
+        specifier: ^1.20.6
         version: 1.20.6(b1e84a937951e9699b1daf2cc89053a3)
       '@embroider/router':
-        specifier: 3.0.6
+        specifier: ^3.0.6
         version: 3.0.6(b8f85e51d9e1994307c2c748463dfd20)
       '@glimmer/component':
         specifier: ^2.0.0
         version: 2.1.1
       decorator-transforms:
-        specifier: 2.4.0
+        specifier: ^2.4.0
         version: 2.4.0(@babel/core@7.29.6)
       ember-primitives:
         specifier: ^0.63.1
         version: 0.63.1(16bc0951ea3b2694df6bd64c6d661d40)
       ember-source:
-        specifier: 7.2.0
+        specifier: ^7.2.0
         version: 7.2.0(@glimmer/component@2.1.1)
       ember-strict-application-resolver:
-        specifier: 0.1.1
+        specifier: ^0.1.1
         version: 0.1.1(@babel/core@7.29.6)
     devDependencies:
       '@babel/core':
@@ -768,22 +768,22 @@ importers:
   test-apps/multiple-docs-routes:
     dependencies:
       '@embroider/macros':
-        specifier: 1.20.6
+        specifier: ^1.20.6
         version: 1.20.6(b1e84a937951e9699b1daf2cc89053a3)
       '@embroider/router':
-        specifier: 3.0.6
+        specifier: ^3.0.6
         version: 3.0.6(b8f85e51d9e1994307c2c748463dfd20)
       '@glimmer/component':
         specifier: ^2.0.0
         version: 2.1.1
       decorator-transforms:
-        specifier: 2.4.0
+        specifier: ^2.4.0
         version: 2.4.0(@babel/core@7.29.6)
       ember-source:
-        specifier: 7.2.0
+        specifier: ^7.2.0
         version: 7.2.0(@glimmer/component@2.1.1)
       ember-strict-application-resolver:
-        specifier: 0.1.1
+        specifier: ^0.1.1
         version: 0.1.1(@babel/core@7.29.6)
     devDependencies:
       '@babel/core':
@@ -877,22 +877,22 @@ importers:
   test-apps/virtual-routes-only:
     dependencies:
       '@embroider/macros':
-        specifier: 1.20.6
+        specifier: ^1.20.6
         version: 1.20.6(b1e84a937951e9699b1daf2cc89053a3)
       '@embroider/router':
-        specifier: 3.0.6
+        specifier: ^3.0.6
         version: 3.0.6(b8f85e51d9e1994307c2c748463dfd20)
       '@glimmer/component':
         specifier: ^2.0.0
         version: 2.1.1
       decorator-transforms:
-        specifier: 2.4.0
+        specifier: ^2.4.0
         version: 2.4.0(@babel/core@7.29.6)
       ember-source:
-        specifier: 7.2.0
+        specifier: ^7.2.0
         version: 7.2.0(@glimmer/component@2.1.1)
       ember-strict-application-resolver:
-        specifier: 0.1.1
+        specifier: ^0.1.1
         version: 0.1.1(@babel/core@7.29.6)
     devDependencies:
       '@babel/core':
