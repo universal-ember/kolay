@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-23)
+
+* kolay 6.0.3 (patch)
+
+#### :bug: Bug Fix
+* `kolay`
+  * [#404](https://github.com/universal-ember/kolay/pull/404) Render the parts of API docs that were silently left out ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
+#### Committers: 1
+- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
 ## Release (2026-12-17)
 
 * kolay 6.0.2 (patch)
