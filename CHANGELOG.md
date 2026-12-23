@@ -2,6 +2,17 @@
 
 ## Release (2026-12-23)
 
+* kolay 6.0.4 (patch)
+
+#### :bug: Bug Fix
+* `kolay`
+  * [#406](https://github.com/universal-ember/kolay/pull/406) Keep the markdown around inline code in API doc comments ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
+#### Committers: 1
+- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
+## Release (2026-12-23)
+
 * kolay 6.0.3 (patch)
 
 #### :bug: Bug Fix
