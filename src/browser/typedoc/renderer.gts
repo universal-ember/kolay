@@ -124,7 +124,9 @@ export class Comment extends Component<CommentSignature> {
 
     if (!summary) return null;
 
-    const input = summary.map((x) => x.text).join('\n');
+    // The parts split at inline code and links, in the middle of lines:
+    // anything between them would change the markdown.
+    const input = summary.map((x) => x.text).join('');
     const owner = getOwner(this);
 
     assert(`[Bug]: owner is missing`, owner);
