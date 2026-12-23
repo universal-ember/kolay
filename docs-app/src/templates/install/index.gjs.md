@@ -28,6 +28,23 @@ pnpm add kolay
 
 [^type-module]: this library sets `type: module` in its `package.json`, which for ember projects means that it requires vite.
 
+### Ember older than 7.1
+
+`kolay` uses `ember-primitives`, which uses the `element` keyword. The keyword is built in from ember-source 7.1. For older versions, install `ember-element-helper` 1.1 or newer, and add its template transform to `babel-plugin-ember-template-compilation`:
+
+```js
+// babel.config.mjs
+export default {
+  plugins: [
+    [
+      "babel-plugin-ember-template-compilation",
+      { transforms: ["ember-element-helper/template-transform" /* ... */] },
+    ],
+    // ...
+  ],
+};
+```
+
 <details>
 <summary>Trying unreleased changes (the <code>dist</code> branch)</summary>
 
