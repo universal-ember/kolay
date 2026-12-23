@@ -2,6 +2,17 @@
 
 ## Release (2026-12-23)
 
+* kolay 6.0.5 (patch)
+
+#### :bug: Bug Fix
+* `kolay`
+  * [#408](https://github.com/universal-ember/kolay/pull/408) [BREAKING] Upgrade ember-primitives to 0.71.0 ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
+#### Committers: 1
+- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
+## Release (2026-12-23)
+
 * kolay 6.0.4 (patch)
 
 #### :bug: Bug Fix
