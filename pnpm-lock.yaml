@@ -46,8 +46,8 @@ importers:
         specifier: ^4.3.0
         version: 4.3.0(@babel/core@7.29.6)
       ember-primitives:
-        specifier: ^0.63.1
-        version: 0.63.1(16bc0951ea3b2694df6bd64c6d661d40)
+        specifier: ^0.71.0
+        version: 0.71.0(16bc0951ea3b2694df6bd64c6d661d40)
       ember-repl:
         specifier: ^8.2.3
         version: 8.2.3(d1163f3cc2266c5a3a33c4ca2ba6af98)
@@ -351,8 +351,8 @@ importers:
         specifier: ^9.0.3
         version: 9.0.3
       ember-primitives:
-        specifier: ^0.63.1
-        version: 0.63.1(16bc0951ea3b2694df6bd64c6d661d40)
+        specifier: ^0.71.0
+        version: 0.71.0(16bc0951ea3b2694df6bd64c6d661d40)
       ember-qunit:
         specifier: ^9.1.0
         version: 9.1.0(4775d7173e4509504349392d113639b7)
@@ -4769,6 +4769,23 @@ packages:
 
   ember-primitives@0.63.1:
     resolution: {integrity: sha512-VxcsWjHnPwtv1CE2Ll5rNgH9HSz4kYVN+5ze2/DP9VhV94pnCC005VcRAwPKxO0bQJkVpkOBuCinfJFkqnJEgA==}
+    hasBin: true
+    peerDependencies:
+      '@ember/test-helpers': '>= 3.2.0'
+      '@ember/test-waiters': ^4.0.0
+      '@glimmer/component': ^2.0.0
+      '@glint/template': 1.9.0
+      ember-modifier: '>= 4.1.0'
+      ember-resources: '>= 6.1.0'
+      ember-source: '*'
+    peerDependenciesMeta:
+      '@ember/test-helpers':
+        optional: true
+      '@glint/template':
+        optional: true
+
+  ember-primitives@0.71.0:
+    resolution: {integrity: sha512-ke4q1f3NuRuvh9UBo1lBvjWnbqOF8FstCZOls34aqVWnyBosPfjyiSvW/y1ZJRGCcDTJJdFUurljUGGKc+Q+rQ==}
     hasBin: true
     peerDependencies:
       '@ember/test-helpers': '>= 3.2.0'
@@ -13975,6 +13992,30 @@ snapshots:
       '@glimmer/component': 2.1.1
       decorator-transforms: 2.3.2(@babel/core@7.29.6)
       ember-element-helper: 0.8.8
+      ember-modifier: 4.3.0(@babel/core@7.29.6)
+      ember-resources: 7.1.0(0e4d4fb44a858a03aa96f921f25e8d11)
+      ember-source: 7.2.0(@glimmer/component@2.1.1)
+      form-data-utils: 0.6.0
+      reactiveweb: 1.9.4(f67daca9894f2120c7f9932c47060a47)
+      should-handle-link: 1.3.0
+      tabster: 8.8.0
+      tracked-built-ins: 4.1.2(@babel/core@7.29.6)
+      tracked-toolbox: 3.0.0(@babel/core@7.29.6)
+      which-heading-do-i-need: 0.4.2
+    optionalDependencies:
+      '@ember/test-helpers': 5.4.3(@babel/core@7.29.6)
+      '@glint/template': 1.9.0
+    transitivePeerDependencies:
+      - '@babel/core'
+      - supports-color
+
+  ember-primitives@0.71.0(16bc0951ea3b2694df6bd64c6d661d40):
+    dependencies:
+      '@ember/test-waiters': 4.1.2
+      '@embroider/addon-shim': 1.10.3
+      '@floating-ui/dom': 1.8.0
+      '@glimmer/component': 2.1.1
+      decorator-transforms: 2.3.2(@babel/core@7.29.6)
       ember-modifier: 4.3.0(@babel/core@7.29.6)
       ember-resources: 7.1.0(0e4d4fb44a858a03aa96f921f25e8d11)
       ember-source: 7.2.0(@glimmer/component@2.1.1)
