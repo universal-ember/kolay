@@ -22,12 +22,15 @@ import type {
   ArrayType,
   DeclarationReference,
   DeclarationReflection,
+  IntersectionType,
   LiteralType,
   NamedTupleMember,
   ReferenceType,
   SignatureReflection,
   SomeType,
+  TemplateLiteralType,
   TupleType,
+  TypeOperatorType,
   UnionType,
   UnknownType,
 } from 'typedoc';
@@ -269,6 +272,16 @@ const isUnion = (x: SomeType | undefined): x is UnionType => {
 
   return x.type === 'union';
 };
+
+const isTypeOperator = (x: SomeType | undefined): x is TypeOperatorType =>
+  x?.type === 'typeOperator';
+
+const isTemplateLiteral = (x: SomeType | undefined): x is TemplateLiteralType =>
+  x?.type === 'templateLiteral';
+
+const isIntersection = (x: SomeType | undefined): x is IntersectionType =>
+  x?.type === 'intersection';
+
 // function typeArg(info: DeclarationReference) {
 //   let extended = info?.extendedTypes?.[0]
 
@@ -400,6 +413,30 @@ const Literal: TOC<{ Args: { info: LiteralType } }> = <template>
   </div>
 </template>;
 
+/**
+ * keyof T, readonly T[], unique symbol
+ */
+const TypeOperator: TOC<{ Args: { info: TypeOperatorType } }> = <template>
+  <span class='typedoc__type-operator'>{{@info.operator}}</span>
+  <Type @info={{@info.target}} />
+</template>;
+
+const TemplateLiteral: TOC<{ Args: { info: TemplateLiteralType } }> = <template>
+  <div class='typedoc__literal'>
+    {{String @info}}
+  </div>
+</template>;
+
+const Intersection: TOC<{ Args: { info: IntersectionType } }> = <template>
+  <div class='typedoc__intersection'>
+    {{#each @info.types as |type|}}
+      <div class='typedoc__intersection__type'>
+        <Type @info={{type}} />
+      </div>
+    {{/each}}
+  </div>
+</template>;
+
 export const Type: TOC<{ Args: { info: SomeType } }> = <template>
   <Consume @key='project' as |project|>
     {{#let (getComponentSignature @info.declaration project.data) as |maybe|}}
@@ -442,6 +479,12 @@ export const Type: TOC<{ Args: { info: SomeType } }> = <template>
         <Literal @info={{@info}} />
       {{else if (isUnknownType @info)}}
         <Unknown @info={{@info}} />
+      {{else if (isTypeOperator @info)}}
+        <TypeOperator @info={{@info}} />
+      {{else if (isTemplateLiteral @info)}}
+        <TemplateLiteral @info={{@info}} />
+      {{else if (isIntersection @info)}}
+        <Intersection @info={{@info}} />
       {{else}}
         {{! template-lint-disable no-log }}
         {{log 'Unknown Type' @info}}

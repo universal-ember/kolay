@@ -19,4 +19,16 @@ module('<APIDocs>', function (hooks) {
 
     assert.dom().containsText('Manifest');
   });
+
+  test('a re-exported declaration renders the original', async function (assert) {
+    await render(
+      <template>
+        <APIDocs @package="kolay" @module="declarations/browser" @name="SearchResult" />
+      </template>
+    );
+
+    assert.dom('.typedoc__declaration-name').exists();
+    assert.dom().containsText('SearchResult');
+    assert.dom('.typedoc__declaration-children').exists();
+  });
 });

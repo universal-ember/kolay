@@ -3,7 +3,7 @@ import { Heading } from 'ember-primitives/components/heading';
 import { isReference } from '../narrowing.ts';
 import { Comment, Type } from '../renderer.gts';
 import { findChildDeclaration, Load } from '../utils.gts';
-import { Args } from './args.gts';
+import { Args, listifyArgs } from './args.gts';
 import { Element } from './element.gts';
 
 import type { TOC } from '@ember/component/template-only';
@@ -196,7 +196,7 @@ const Blocks: TOC<{ Args: { info: any } }> = <template>
   {{#if @info}}
     <section>
       <Heading class='typedoc__heading'>Blocks</Heading>
-      {{#each @info.type.declaration.children as |child|}}
+      {{#each (listifyArgs @info) as |child|}}
         <span class='typedoc__component-signature__block'>
           <pre class='typedoc__name'>&lt;:{{child.name}}&gt;</pre>
           {{! <span class='typedoc-category'>Properties </span> }}

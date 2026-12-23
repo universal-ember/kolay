@@ -203,6 +203,7 @@ section {
     .typedoc__declaration-type,
     .typedoc__reference__typeArgument,
     .typedoc__union__type,
+    .typedoc__intersection__type,
     .typedoc__function__parameter__type,
     .typedoc__function__return_type
   )
@@ -306,6 +307,7 @@ section {
     .typedoc__declaration-type,
     .typedoc__reference__typeArgument,
     .typedoc__union__type,
+    .typedoc__intersection__type,
     .typedoc__function__parameter__type,
     .typedoc__function__return_type,
     .typedoc__array,
@@ -343,6 +345,7 @@ section {
     .typedoc__declaration-type,
     .typedoc__reference__typeArgument,
     .typedoc__union__type,
+    .typedoc__intersection__type,
     .typedoc__function__parameter__type,
     .typedoc__function__return_type,
     .typedoc__nested-signature,
@@ -520,7 +523,9 @@ section {
 }
 
 .typedoc__union,
-.typedoc__union__type {
+.typedoc__union__type,
+.typedoc__intersection,
+.typedoc__intersection__type {
   display: inline;
 }
 
@@ -531,6 +536,20 @@ section {
 
 .typedoc__union .typedoc__union__type:first-child::before {
   content: none;
+}
+
+.typedoc__intersection__type::before {
+  content: "& ";
+  color: var(--kolay-typedoc-punctuation, light-dark(#59636e, #9198a1));
+}
+
+.typedoc__intersection .typedoc__intersection__type:first-child::before {
+  content: none;
+}
+
+.typedoc__type-operator {
+  font-family: var(--pico-font-family-monospace, monospace);
+  font-size: 0.8em;
 }
 
 /* ---------------------------------------------------------------- *

@@ -12,6 +12,11 @@ import type {
 
 const not = (x: unknown) => !x;
 
+/**
+ * These types are short enough to go next to the name of the arg
+ */
+const isInline = (x: any) => isIntrinsic(x.type) || isNamedTuple(x);
+
 const isComponent = (kind: 'component' | 'modifier' | 'helper') => kind === 'component';
 
 /**
@@ -47,19 +52,20 @@ export const Args: TOC<{
             <Flags @flags={{child.flags}} />
           {{/if}}
 
-          {{#if (not (isIntrinsic child.type))}}
+          {{#if (not (isInline child))}}
             <Type @info={{child.type}} />
-          {{else if (isNamedTuple child)}}
-            <Type @info={{child.element}} />
-          {{else}}
-            <Comment @info={{child}} />
           {{/if}}
+          <Comment @info={{child}} />
         </span>
       {{/each}}
     </section>
   {{/if}}
 </template>;
 
+/**
+ * The members of Args or Blocks, whether they are declared inline,
+ * by reference, or as an intersection of either.
+ */
 export function listifyArgs(info: DeclarationReflection | Reflection): any[] {
   if (!info) return [];
 
@@ -95,6 +101,12 @@ export function listifyArgs(info: DeclarationReflection | Reflection): any[] {
 
   if (declaration) {
     return listifyArgs(declaration);
+  }
+
+  if ('type' in info && info.type?.type === 'intersection') {
+    return info.type.types.flatMap((type) =>
+      listifyArgs({ type, project: info.project } as DeclarationReflection)
+    );
   }
 
   console.warn('unhandled', info);
