@@ -91,6 +91,47 @@ export interface SignatureWithCommentHeadings {
   };
 }
 
+export interface BaseArgs {
+  /**
+   * docs from the first half of the intersection
+   */
+  title: string;
+}
+
+export interface BaseBlocks {
+  /**
+   * docs from a referenced Blocks type
+   */
+  footer: [];
+}
+
+export interface SignatureWithComposedTypes {
+  Element: HTMLDivElement;
+  Args: BaseArgs & {
+    /**
+     * docs on a union arg
+     */
+    variant?: 'primary' | 'danger';
+    /**
+     * docs on a function arg
+     */
+    onClose: () => void;
+    /**
+     * docs on a readonly array arg
+     */
+    items: readonly string[];
+    /**
+     * docs on a template literal arg
+     */
+    width: `${number}px`;
+    /**
+     * docs on an intersection arg
+     */
+    both: BaseArgs & BaseBlocks;
+  };
+  Blocks: BaseBlocks;
+}
+
 export class ClassA extends Component<{
   Element: HTMLDivElement;
   Args: {

@@ -35,6 +35,13 @@ export const infoFor = (
 
   const found = moduleDoc.getChildByName([name]);
 
+  /**
+   * `export { Foo } from './foo.ts'` is only a pointer to what we want to render
+   */
+  if (found?.isReference()) {
+    return found.getTargetReflectionDeep();
+  }
+
   return found;
 };
 

@@ -423,6 +423,48 @@ module('<ComponentSignature>', function (hooks) {
     assert.dom().containsText(':namedBlockB');
   });
 
+  test('args and blocks composed from other types', async function (assert) {
+    await render(
+      <template>
+        <ComponentSignature
+          @module="declarations/browser/samples/-private"
+          @name="SignatureWithComposedTypes"
+          @package="kolay"
+        />
+      </template>
+    );
+
+    const allArgNames = [
+      ...document.querySelectorAll('.typedoc__component-signature__arg .typedoc__name'),
+    ].map((el) => el.textContent?.trim());
+
+    assert.deepEqual(allArgNames, ['@title', '@both', '@items', '@onClose', '@variant', '@width']);
+    assert.dom(block('footer')).containsText('docs from a referenced Blocks type');
+  });
+
+  test('every arg renders its type and its docs', async function (assert) {
+    await render(
+      <template>
+        <ComponentSignature
+          @module="declarations/browser/samples/-private"
+          @name="SignatureWithComposedTypes"
+          @package="kolay"
+        />
+      </template>
+    );
+
+    assert.dom().containsText('docs from the first half of the intersection');
+    assert.dom().containsText('docs on a union arg');
+    assert.dom().containsText('docs on a function arg');
+    assert.dom().containsText('docs on a readonly array arg');
+    assert.dom().containsText('docs on a template literal arg');
+    assert.dom().containsText('docs on an intersection arg');
+
+    assert.dom('.typedoc__type-operator').hasText('readonly');
+    assert.dom().containsText('`${number}px`');
+    assert.dom('.typedoc__intersection__type').exists({ count: 2 });
+  });
+
   test('null Element', async function (assert) {
     await render(
       <template>
