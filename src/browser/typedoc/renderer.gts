@@ -124,7 +124,7 @@ export class Comment extends Component<CommentSignature> {
 
     if (!summary) return null;
 
-    const input = summary.map((x) => x.text).join('\n');
+    const input = summary.map((x) => x.text).join('');
     const owner = getOwner(this);
 
     assert(`[Bug]: owner is missing`, owner);

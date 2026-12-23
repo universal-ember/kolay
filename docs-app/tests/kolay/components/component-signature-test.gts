@@ -127,6 +127,23 @@ module('<ComponentSignature>', function (hooks) {
     assert.dom('section .typedoc-rendered-comment h4').exists({ count: 2 });
   });
 
+  test('inline code in a comment keeps the markdown around it', async function (assert) {
+    await render(
+      <template>
+        <ComponentSignature
+          @module="declarations/browser/samples/-private"
+          @name="SignatureWithCommentCode"
+          @package="kolay"
+        />
+      </template>
+    );
+
+    assert.dom('.typedoc-rendered-comment p').hasText('Sets the color of the dot.');
+    assert.dom('.typedoc-rendered-comment li').exists({ count: 2 });
+    assert.dom('.typedoc-rendered-comment li code').exists({ count: 2 });
+    assert.dom('.typedoc-rendered-comment h2').doesNotExist();
+  });
+
   test('self', async function (assert) {
     await render(
       <template>

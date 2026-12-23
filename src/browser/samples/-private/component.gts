@@ -132,6 +132,18 @@ export interface SignatureWithComposedTypes {
   Blocks: BaseBlocks;
 }
 
+export interface SignatureWithCommentCode {
+  Args: {
+    /**
+     * Sets the `color` of the dot.
+     *
+     * - `complete` is green
+     * - `current` is blue
+     */
+    status?: 'complete' | 'current';
+  };
+}
+
 export class ClassA extends Component<{
   Element: HTMLDivElement;
   Args: {
