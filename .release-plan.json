@@ -2,8 +2,8 @@
   "solution": {
     "kolay": {
       "impact": "patch",
-      "oldVersion": "6.0.1",
-      "newVersion": "6.0.2",
+      "oldVersion": "6.0.2",
+      "newVersion": "6.0.3",
       "tagName": "latest",
       "constraints": [
         {
@@ -14,5 +14,5 @@
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-12-17)\n\n* kolay 6.0.2 (patch)\n\n#### :bug: Bug Fix\n* `kolay`\n  * [#402](https://github.com/universal-ember/kolay/pull/402) Use caret ranges for all dependencies ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n  * [#400](https://github.com/universal-ember/kolay/pull/400) Show the real error when a page fails to load ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### Committers: 1\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n"
+  "description": "## Release (2026-12-23)\n\n* kolay 6.0.3 (patch)\n\n#### :bug: Bug Fix\n* `kolay`\n  * [#404](https://github.com/universal-ember/kolay/pull/404) Render the parts of API docs that were silently left out ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### Committers: 1\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n"
 }
