@@ -60,7 +60,7 @@ Live fences aren't limited to Ember. These are the fence languages repl-sdk can 
 
 Where they work differs by compile mode:
 
-- In **`.gjs.md`** files (build-time compiled), live fences may be `gjs` or `hbs`. They compile to real components during the build, so they get full build-time error checking.
+- In **`.gjs.md`** files (build-time compiled), live fences may be `gjs`, `hbs`, or `md`. They compile to real components during the build, so they get full build-time error checking.
 - In **`.md`** files (runtime compiled) — and in codefences inside your JSDoc, rendered by the [TypeDoc components](/TypeDoc/plugin/api-docs.md) — the browser compiler is used, and all of the targets above are available. Non-Ember targets fetch their dependencies (react, svelte, vue, mermaid, …) on demand, so pages only pay for what they render.
 
 An `hbs` fence is implicitly wrapped in a template, so it's the quickest way to demo component invocations:

@@ -41,6 +41,21 @@ module("Frontmatter", function (hooks) {
   });
 });
 
+module("Live markdown fences", function (hooks) {
+  setupApplicationTest(hooks);
+
+  test("in a .gjs.md: rendered, along with the live fences inside", async function (assert) {
+    await visit("/my-folder-name/live-md");
+    await waitUntil(() => !document.querySelector(".loading-page"), { timeout: 5000 });
+
+    assert.dom(".repl-sdk__demo h2").hasText("rendered from markdown");
+    assert.dom(".repl-sdk__demo strong").hasText("bold");
+    assert.dom(".repl-sdk__demo code").hasText("{{curlies}}");
+    assert.dom(".repl-sdk__demo [data-nested-demo]").hasText("nested demo");
+    assert.dom(".repl-sdk__snippet").includesText("## rendered from markdown");
+  });
+});
+
 module("formatOptions", function (hooks) {
   setupApplicationTest(hooks);
 
@@ -76,6 +91,7 @@ module("All Links", function (hooks) {
       "/my-folder-name/bar.md",
       "/my-folder-name/baz",
       "/my-folder-name/foo",
+      "/my-folder-name/live-md",
       "/my-folder-name/owner-probe.md",
     ]);
   });

@@ -75,7 +75,7 @@ export function createCompiler(options) {
     isPreview: (meta) => meta?.includes('preview'),
     isBelow: (meta) => meta.includes('below'),
     needsLive: () => true,
-    ALLOWED_FORMATS: ['gjs', 'hbs'],
+    ALLOWED_FORMATS: ['gjs', 'hbs', 'md'],
     getFlavorFromMeta: () => null,
   });
 
@@ -88,20 +88,31 @@ export function createCompiler(options) {
  * @return {Promise<{ code: string, map: unknown }>}
  */
 export async function mdToGJS(input, { compiler, virtualModulesByMarkdownFile, id, scope }) {
-  /**
-   * Convert to GJS!
-   */
+  const virtualModules = new Map();
+
+  virtualModulesByMarkdownFile.set(id, virtualModules);
+
+  const source = await mdToGJSSource(input, { compiler, virtualModules, scope });
+
+  return processor.process(source, {
+    filename: id,
+  });
+}
+
+/**
+ * The gjs source for some markdown, before content-tag processes it.
+ * Live fences are added to `virtualModules`, for the load hook to compile.
+ *
+ * @param {string} input
+ * @param {{ compiler: unknown; virtualModules: Map<string, CodeBlock>; scope?: string }} options
+ * @return {Promise<string>}
+ */
+async function mdToGJSSource(input, { compiler, virtualModules, scope }) {
   const result = await parseMarkdown(input, {
     compiler,
   });
 
   let imports = '';
-
-  virtualModulesByMarkdownFile.delete(id);
-
-  const virtualModules = new Map();
-
-  virtualModulesByMarkdownFile.set(id, virtualModules);
 
   for (const block of result.codeBlocks ?? []) {
     const demoId = block?.id ?? block?.placeholderId;
@@ -116,11 +127,7 @@ export async function mdToGJS(input, { compiler, virtualModulesByMarkdownFile, i
     imports += `\nimport ${componentName} from '${virtualId}';`;
   }
 
-  const built = (scope ?? '') + '\n\n' + imports + '\n\n' + `<template>${result.text}</template>`;
-
-  return processor.process(built, {
-    filename: id,
-  });
+  return (scope ?? '') + '\n\n' + imports + '\n\n' + `<template>${result.text}</template>`;
 }
 
 const VIRTUAL_PREFIX_EMBEDDED = 'kolay/virtual:live:';
@@ -223,7 +230,15 @@ export function gjsmd(state) {
           id: new RegExp(`^${RegExp.escape(VIRTUAL_PREFIX_EMBEDDED)}`),
         },
         async handler(id, parent) {
-          return `${id}?from=${parent}`;
+          /**
+           * A fence nested in a live `md` fence is imported by that fence's
+           * virtual module, and belongs to the same markdown file.
+           */
+          const from = parent?.startsWith(VIRTUAL_PREFIX_EMBEDDED)
+            ? parent.slice(parent.indexOf('?from=') + '?from='.length)
+            : parent;
+
+          return `${id}?from=${from}`;
         },
       },
       load: {
@@ -241,15 +256,20 @@ export function gjsmd(state) {
 
           assert(block?.code, `Could not find virtual module for id ${actualId} from ${fromId}`);
 
-          let hbsCode;
+          const usage = fromId ? usageFor(fromId) : state.options;
+          let source = block.code;
 
           if (block.format === 'hbs') {
-            const scope = (fromId ? usageFor(fromId).scope : state.options.scope) ?? '';
-
-            hbsCode = scope + `\n\n<template>\n${block.code}\n</template>`;
+            source = (usage.scope ?? '') + `\n\n<template>\n${block.code}\n</template>`;
+          } else if (block.format === 'md') {
+            source = await mdToGJSSource(block.code, {
+              compiler: compilerFor(usage),
+              virtualModules,
+              scope: usage.scope,
+            });
           }
 
-          const { code, map } = processor.process(hbsCode ?? block.code, {
+          const { code, map } = processor.process(source, {
             filename: id,
           });
 
