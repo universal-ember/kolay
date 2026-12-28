@@ -341,4 +341,29 @@ When a user visits \`/Runtime\` and the \`Runtime\` group has pages, they'll be 
       "
     `);
   });
+
+  test('md fences are live', async () => {
+    const virtualModulesByMarkdownFile = new Map<string, Map<string, unknown>>();
+    const result = await mdToGJS(
+      `\`\`\`md live preview
+# Hello
+\`\`\`
+`,
+      {
+        compiler,
+        id: 'test.gjs.md',
+        virtualModulesByMarkdownFile,
+      }
+    );
+
+    const [[virtualId, block]] = [...(virtualModulesByMarkdownFile.get('test.gjs.md') ?? [])] as [
+      [string, { placeholderId: string }],
+    ];
+
+    expect(block).toMatchObject({ format: 'md', code: '# Hello' });
+    expect(result.code).toContain(`import ${block.placeholderId} from '${virtualId}'`);
+    expect(result.code).toContain(`<${block.placeholderId}>`);
+    // `preview` keeps the source
+    expect(result.code).toContain('class="language-md"');
+  });
 });
