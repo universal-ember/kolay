@@ -1,18 +1,18 @@
 {
   "solution": {
     "kolay": {
-      "impact": "patch",
-      "oldVersion": "6.0.4",
-      "newVersion": "6.0.5",
+      "impact": "minor",
+      "oldVersion": "6.0.5",
+      "newVersion": "6.1.0",
       "tagName": "latest",
       "constraints": [
         {
-          "impact": "patch",
-          "reason": "Appears in changelog section :bug: Bug Fix"
+          "impact": "minor",
+          "reason": "Appears in changelog section :rocket: Enhancement"
         }
       ],
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-12-23)\n\n* kolay 6.0.5 (patch)\n\n#### :bug: Bug Fix\n* `kolay`\n  * [#408](https://github.com/universal-ember/kolay/pull/408) [BREAKING] Upgrade ember-primitives to 0.71.0 ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### Committers: 1\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n"
+  "description": "## Release (2026-12-28)\n\n* kolay 6.1.0 (minor)\n\n#### :rocket: Enhancement\n* `kolay`\n  * [#410](https://github.com/universal-ember/kolay/pull/410) Support live `md` code fences in .gjs.md files ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### Committers: 1\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n"
 }

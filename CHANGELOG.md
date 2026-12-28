@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-28)
+
+* kolay 6.1.0 (minor)
+
+#### :rocket: Enhancement
+* `kolay`
+  * [#410](https://github.com/universal-ember/kolay/pull/410) Support live `md` code fences in .gjs.md files ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
+#### Committers: 1
+- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
 ## Release (2026-12-23)
 
 * kolay 6.0.5 (patch)
